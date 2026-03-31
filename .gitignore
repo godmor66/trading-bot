@@ -1,0 +1,35 @@
+# ── Configuración sensible (NO subir a GitHub) ───────────────────────────────
+# config.py contiene BOT_TOKEN — se guarda solo en el VPS como .env
+config.py
+.env
+*.env
+
+# ── Datos locales ─────────────────────────────────────────────────────────────
+subscribers.json
+trading_bot.db
+*.db
+*.db-shm
+*.db-wal
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# ── SSH keys (por si acaso) ───────────────────────────────────────────────────
+*.pem
+id_rsa
+id_rsa.pub
+
+# ── Windows ───────────────────────────────────────────────────────────────────
+Thumbs.db
+desktop.ini

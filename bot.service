@@ -1,0 +1,31 @@
+[Unit]
+Description=Trading Master Bot — ORO PLATA PETROLEO en Tiempo Real
+Documentation=https://t.me/your_bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/TradingBot
+EnvironmentFile=-/home/ubuntu/TradingBot/.env
+ExecStart=/home/ubuntu/TradingBot/venv/bin/python bot.py
+Restart=always
+RestartSec=10
+StartLimitIntervalSec=120
+StartLimitBurst=5
+
+# Logging a journald
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=tradingbot
+
+# Seguridad
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/home/ubuntu/TradingBot
+
+[Install]
+WantedBy=multi-user.target
